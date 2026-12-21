@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Gruppen-Einladung – Filmsammlung</title>
+        <meta name="theme-color" content="#dc2626">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Filmsammlung Portal">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+    <link rel="stylesheet" href="/assets/site.css?v=3">
+    <script src="/assets/site.js?v=4" defer></script>
+</head>
+<body data-page="invite">
+    <main class="page-wrap">
+        <section class="card">
+            <h1 data-i18n="heading">Gruppen-Einladung</h1>
+            <p class="lead" data-i18n-html="lead">Öffne den Einladungscode direkt in der Filmsammlung-App, in der Web-App oder kopiere ihn, um ihn manuell unter <strong>Gruppen &amp; Cloud-Sync</strong> einzufügen.</p>
+
+            <div>
+                <div class="status-label" data-i18n="codeLabel">Erkannter Einladungscode</div>
+                <div id="code-box" class="invite-code-box">Prüfe …</div>
+            </div>
+
+            <div class="btn-row">
+                <a id="open-app-btn" class="btn btn-primary" href="https://filmsammlung.github.io/app/" data-i18n="openAppBtn">In der App öffnen</a>
+                <a id="open-web-btn" class="btn btn-secondary" href="https://filmsammlung.github.io/app/" data-i18n="openWebBtn">In der Web-App öffnen</a>
+                <button type="button" id="copy-code-btn" class="btn btn-secondary" data-i18n="copyCodeBtn">Code kopieren</button>
+            </div>
+            <p class="invite-hint" style="font-size:0.88rem;color:var(--muted);margin-top:14px;line-height:1.5;" data-i18n-html="inviteHint">Tipp: <strong>In der App öffnen</strong> startet die installierte App oder PWA. Ist keine App installiert, öffnet sich die Filmsammlung direkt und ohne Installation im Browser.</p>
+            <div id="invite-status" class="status" role="status" aria-live="polite"></div>
+
+            <div class="form-card" style="margin-top:24px;">
+                <form id="manual-invite-form">
+                    <label for="manual-code-input" data-i18n="manualLabel">Anderen Einladungscode oder Link eingeben</label>
+                    <div class="input-inline">
+                        <input type="text" id="manual-code-input" placeholder="z.B. AB12CD34 oder vollständiger Link" data-i18n-placeholder="manualPlaceholder" autocomplete="off">
+                        <button type="submit" class="btn btn-secondary" data-i18n="applyBtn">Übernehmen</button>
+                    </div>
+                </form>
+            </div>
+
+            <nav class="nav-links" aria-label="Weiterführende Links" data-i18n-aria-label="moreLinksLabel">
+                <a href="/" data-i18n="linkHome">Zur Übersicht</a>
+                <a href="/privacy/" data-i18n="linkPrivacy">Datenschutzerklärung</a>
+                <a href="/delete-account/" data-i18n="linkDelete">Konto löschen</a>
+            </nav>
+        </section>
+    </main>
+
+    <script>
+        window.PAGE_I18N = {
+            'de-CH': {
+                pageTitle: 'Gruppen-Einladung – Filmsammlung',
+                heading: 'Gruppen-Einladung',
+                lead: 'Öffne den Einladungscode direkt in der Filmsammlung-App, in der Web-App oder kopiere ihn, um ihn manuell unter <strong>Gruppen &amp; Cloud-Sync</strong> einzufügen.',
+                codeLabel: 'Erkannter Einladungscode',
+                noCode: 'Kein Code erkannt',
+                openAppBtn: 'In der App öffnen',
+                openWebBtn: 'In der Web-App öffnen',
+                copyCodeBtn: 'Code kopieren',
+                inviteHint: 'Tipp: <strong>In der App öffnen</strong> startet die installierte App oder PWA. Ist keine App installiert, öffnet sich die Filmsammlung direkt und ohne Installation im Browser.',
+                manualLabel: 'Anderen Einladungscode oder Link eingeben',
+                manualPlaceholder: 'z.B. AB12CD34 oder vollständiger Link',
+                applyBtn: 'Übernehmen',
+                codeCopied: '✓ Code kopiert: {code}',
+                copyFailed: 'Kopieren fehlgeschlagen – bitte manuell markieren.',
+                invalidCode: 'Bitte gib einen gültigen Code (Buchstaben, Zahlen, - oder _) ein.',
+                codeUpdated: '✓ Einladungscode aktualisiert.',
+                moreLinksLabel: 'Weiterführende Links',
+                linkHome: 'Zur Übersicht',
+                linkPrivacy: 'Datenschutzerklärung',
+                linkDelete: 'Konto löschen'
+            },
+            en: {
+                pageTitle: 'Group Invite – Filmsammlung',
+                heading: 'Group Invite',
+                lead: 'Open this invite code directly in the Filmsammlung app, in the web app, or copy it to paste manually under <strong>Groups &amp; Cloud Sync</strong>.',
+                codeLabel: 'Detected invite code',
+                noCode: 'No code detected',
+                openAppBtn: 'Open in app',
+                openWebBtn: 'Open in web app',
+                copyCodeBtn: 'Copy code',
+                inviteHint: 'Tip: <strong>Open in app</strong> launches the installed app or PWA. If no app is installed, Filmsammlung opens directly in your browser without any installation needed.',
+                manualLabel: 'Enter a different invite code or link',
+                manualPlaceholder: 'e.g. AB12CD34 or full invite link',
+                applyBtn: 'Apply',
+                codeCopied: '✓ Code copied: {code}',
+                copyFailed: 'Copy failed – please select it manually.',
+                invalidCode: 'Please enter a valid code (letters, numbers, - or _).',
+                codeUpdated: '✓ Invite code updated.',
+                moreLinksLabel: 'Related links',
+                linkHome: 'Back to overview',
+                linkPrivacy: 'Privacy Policy',
+                linkDelete: 'Delete account'
+            }
+        };
+
+        let currentCode = '';
+
+        function renderCodeBox() {
+            const box = document.getElementById('code-box');
+            const openBtn = document.getElementById('open-app-btn');
+            const openWebBtn = document.getElementById('open-web-btn');
+            const copyBtn = document.getElementById('copy-code-btn');
+            if (!box || !openBtn || !copyBtn) return;
+
+            const isAndroid = /android/i.test(navigator.userAgent || '');
+            const targetWebUrl = window.FSite.buildWebAppUrl(currentCode);
+            const intentUrl = window.FSite.buildAndroidIntentUrl(currentCode);
+
+            if (currentCode) {
+                box.textContent = currentCode;
+                openBtn.href = isAndroid ? intentUrl : targetWebUrl;
+                openBtn.removeAttribute('aria-disabled');
+                if (openWebBtn) openWebBtn.href = targetWebUrl;
+                copyBtn.disabled = false;
+                copyBtn.dataset.code = currentCode;
+            } else {
+                box.textContent = window.FSite.t('noCode', 'Kein Code erkannt');
+                openBtn.href = isAndroid ? window.FSite.buildAndroidIntentUrl('') : window.FSite.WEB_APP_ORIGIN;
+                if (openWebBtn) openWebBtn.href = window.FSite.WEB_APP_ORIGIN;
+                copyBtn.disabled = true;
+                copyBtn.dataset.code = '';
+            }
+        }
+
+        function applyCode(rawCode) {
+            currentCode = window.FSite.parseInviteCode(rawCode);
+            const status = document.getElementById('invite-status');
+            if (status) {
+                status.textContent = '';
+                status.className = 'status';
+            }
+            renderCodeBox();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const initialCode = window.FSite.getInviteCodeFromLocation();
+            applyCode(initialCode);
+
+            window.FSite.onLangChange(() => {
+                renderCodeBox();
+                const status = document.getElementById('invite-status');
+                if (status) status.textContent = '';
+            });
+
+            const openBtn = document.getElementById('open-app-btn');
+            if (openBtn) {
+                openBtn.addEventListener('click', (event) => {
+                    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                    event.preventDefault();
+                    window.FSite.openAppWithFallback(currentCode);
+                });
+            }
+
+            const copyBtn = document.getElementById('copy-code-btn');
+            if (copyBtn) {
+                copyBtn.addEventListener('click', async (event) => {
+                    const code = event.currentTarget.dataset.code || '';
+                    const status = document.getElementById('invite-status');
+                    const ok = await window.FSite.copyText(code);
+                    if (status) {
+                        status.textContent = ok
+                            ? window.FSite.t('codeCopied', '✓ Code kopiert: {code}', { code })
+                            : window.FSite.t('copyFailed', 'Kopieren fehlgeschlagen – bitte manuell markieren.');
+                        status.className = 'status ' + (ok ? 'ok' : 'err');
+                    }
+                });
+            }
+
+            const manualForm = document.getElementById('manual-invite-form');
+            if (manualForm) {
+                manualForm.addEventListener('submit', (event) => {
+                    event.preventDefault();
+                    const inputEl = document.getElementById('manual-code-input');
+                    const value = inputEl ? inputEl.value : '';
+                    const code = window.FSite.parseInviteCode(value);
+                    const status = document.getElementById('invite-status');
+                    if (!code) {
+                        if (status) {
+                            status.textContent = window.FSite.t('invalidCode', 'Bitte gib einen gültigen Code (Buchstaben, Zahlen, - oder _) ein.');
+                            status.className = 'status err';
+                        }
+                        return;
+                    }
+                    applyCode(code);
+                    const nextUrl = '/invite/?code=' + encodeURIComponent(code);
+                    window.history.replaceState(null, '', nextUrl);
+                    if (status) {
+                        status.textContent = window.FSite.t('codeUpdated', '✓ Einladungscode aktualisiert.');
+                        status.className = 'status ok';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

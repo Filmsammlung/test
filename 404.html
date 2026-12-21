@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Filmsammlung Portal</title>
+        <meta name="theme-color" content="#dc2626">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Filmsammlung Portal">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+    <link rel="stylesheet" href="/assets/site.css?v=3">
+    <script src="/assets/site.js?v=4" defer></script>
+</head>
+<body data-page="invite">
+    <main class="page-wrap">
+        <section class="card" id="invite-view" style="display:none;">
+            <h1 data-i18n="inviteHeading">Gruppen-Einladung</h1>
+            <p class="lead" data-i18n="inviteLead">Öffne diesen Einladungscode direkt in der Filmsammlung-App, in der Web-App oder kopiere ihn.</p>
+            <div>
+                <div class="status-label" data-i18n="codeLabel">Erkannter Einladungscode</div>
+                <div id="code-box" class="invite-code-box">Prüfe …</div>
+            </div>
+            <div class="btn-row">
+                <a id="open-app-btn" class="btn btn-primary" href="https://filmsammlung.github.io/app/" data-i18n="openAppBtn">In der App öffnen</a>
+                <a id="open-web-btn" class="btn btn-secondary" href="https://filmsammlung.github.io/app/" data-i18n="openWebBtn">In der Web-App öffnen</a>
+                <button type="button" id="copy-code-btn" class="btn btn-secondary" data-i18n="copyCodeBtn">Code kopieren</button>
+            </div>
+            <p class="invite-hint" style="font-size:0.88rem;color:var(--muted);margin-top:14px;line-height:1.5;" data-i18n-html="inviteHint">Tipp: <strong>In der App öffnen</strong> startet die installierte App oder PWA. Ist keine App installiert, öffnet sich die Filmsammlung direkt und ohne Installation im Browser.</p>
+            <div id="invite-status" class="status" role="status" aria-live="polite"></div>
+            <nav class="nav-links" aria-label="Weiterführende Links" data-i18n-aria-label="moreLinksLabel">
+                <a href="/" data-i18n="linkHome">Zur Übersicht</a>
+                <a href="/privacy/" data-i18n="linkPrivacy">Datenschutzerklärung</a>
+                <a href="/delete-account/" data-i18n="linkDelete">Konto löschen</a>
+            </nav>
+        </section>
+
+        <section class="card" id="notfound-view" style="display:none;">
+            <h1 data-i18n="notFoundHeading">Seite nicht gefunden</h1>
+            <p class="lead" data-i18n-html="notFoundLead">Diese Adresse existiert auf <code>filmsammlung.github.io</code> nicht. Nutze das Menü oben links <strong>☰</strong> oder wähle einen der Bereiche unten.</p>
+            <div class="btn-row">
+                <a class="btn btn-primary" href="/" data-i18n="linkHome">Zur Übersicht</a>
+                <a class="btn btn-secondary" href="/invite/" data-i18n="linkInvite">Einladung öffnen</a>
+                <a class="btn btn-secondary" href="/delete-account/" data-i18n="linkDelete">Konto löschen</a>
+                <a class="btn btn-secondary" href="/privacy/" data-i18n="linkPrivacyShort">Datenschutz</a>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        window.PAGE_I18N = {
+            'de-CH': {
+                inviteTitle: 'Gruppen-Einladung – Filmsammlung',
+                notFoundTitle: 'Seite nicht gefunden – Filmsammlung',
+                inviteHeading: 'Gruppen-Einladung',
+                inviteLead: 'Öffne diesen Einladungscode direkt in der Filmsammlung-App, in der Web-App oder kopiere ihn.',
+                codeLabel: 'Erkannter Einladungscode',
+                invalidCode: 'Fehlender oder ungültiger Code',
+                openAppBtn: 'In der App öffnen',
+                openWebBtn: 'In der Web-App öffnen',
+                copyCodeBtn: 'Code kopieren',
+                inviteHint: 'Tipp: <strong>In der App öffnen</strong> startet die installierte App oder PWA. Ist keine App installiert, öffnet sich die Filmsammlung direkt und ohne Installation im Browser.',
+                codeCopied: '✓ Code kopiert: {code}',
+                copyFailed: 'Kopieren fehlgeschlagen – bitte manuell markieren.',
+                notFoundHeading: 'Seite nicht gefunden',
+                notFoundLead: 'Diese Adresse existiert auf <code>filmsammlung.github.io</code> nicht. Nutze das Menü oben links <strong>☰</strong> oder wähle einen der Bereiche unten.',
+                moreLinksLabel: 'Weiterführende Links',
+                linkHome: 'Zur Übersicht',
+                linkInvite: 'Einladung öffnen',
+                linkPrivacy: 'Datenschutzerklärung',
+                linkPrivacyShort: 'Datenschutz',
+                linkDelete: 'Konto löschen'
+            },
+            en: {
+                inviteTitle: 'Group Invite – Filmsammlung',
+                notFoundTitle: 'Page not found – Filmsammlung',
+                inviteHeading: 'Group Invite',
+                inviteLead: 'Open this invite code directly in the Filmsammlung app, in the web app, or copy it.',
+                codeLabel: 'Detected invite code',
+                invalidCode: 'Missing or invalid code',
+                openAppBtn: 'Open in app',
+                openWebBtn: 'Open in web app',
+                copyCodeBtn: 'Copy code',
+                inviteHint: 'Tip: <strong>Open in app</strong> launches the installed app or PWA. If no app is installed, Filmsammlung opens directly in your browser without any installation needed.',
+                codeCopied: '✓ Code copied: {code}',
+                copyFailed: 'Copy failed – please select it manually.',
+                notFoundHeading: 'Page not found',
+                notFoundLead: 'This address does not exist on <code>filmsammlung.github.io</code>. Use the menu in the top-left corner <strong>☰</strong> or choose one of the sections below.',
+                moreLinksLabel: 'Related links',
+                linkHome: 'Back to overview',
+                linkInvite: 'Open Invite',
+                linkPrivacy: 'Privacy Policy',
+                linkPrivacyShort: 'Privacy',
+                linkDelete: 'Delete account'
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const code = window.FSite.getInviteCodeFromLocation();
+            const isInvitePath = window.location.pathname.toLowerCase().includes('/invite');
+            const isInviteView = Boolean(code || isInvitePath);
+
+            function syncDynamicCopy() {
+                document.title = window.FSite.t(isInviteView ? 'inviteTitle' : 'notFoundTitle', 'Filmsammlung');
+                if (isInviteView && !code) {
+                    const box = document.getElementById('code-box');
+                    if (box) box.textContent = window.FSite.t('invalidCode', 'Fehlender oder ungültiger Code');
+                }
+            }
+
+            if (isInviteView) {
+                const inviteView = document.getElementById('invite-view');
+                if (inviteView) inviteView.style.display = 'block';
+                const box = document.getElementById('code-box');
+                const openBtn = document.getElementById('open-app-btn');
+                const openWebBtn = document.getElementById('open-web-btn');
+                const copyBtn = document.getElementById('copy-code-btn');
+                const status = document.getElementById('invite-status');
+                const isAndroid = /android/i.test(navigator.userAgent || '');
+                const targetWebUrl = window.FSite.buildWebAppUrl(code);
+
+                if (code) {
+                    if (box) box.textContent = code;
+                    if (openBtn) {
+                        openBtn.href = isAndroid ? window.FSite.buildAndroidIntentUrl(code) : targetWebUrl;
+                        openBtn.addEventListener('click', (event) => {
+                            if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                            event.preventDefault();
+                            window.FSite.openAppWithFallback(code);
+                        });
+                    }
+                    if (openWebBtn) openWebBtn.href = targetWebUrl;
+                    if (copyBtn) {
+                        copyBtn.addEventListener('click', async () => {
+                            const ok = await window.FSite.copyText(code);
+                            if (status) {
+                                status.textContent = ok
+                                    ? window.FSite.t('codeCopied', '✓ Code kopiert: {code}', { code })
+                                    : window.FSite.t('copyFailed', 'Kopieren fehlgeschlagen – bitte manuell markieren.');
+                                status.className = 'status ' + (ok ? 'ok' : 'err');
+                            }
+                        });
+                    }
+                } else {
+                    if (box) box.textContent = window.FSite.t('invalidCode', 'Fehlender oder ungültiger Code');
+                    if (openBtn) openBtn.href = isAndroid ? window.FSite.buildAndroidIntentUrl('') : window.FSite.WEB_APP_ORIGIN;
+                    if (openWebBtn) openWebBtn.href = window.FSite.WEB_APP_ORIGIN;
+                    if (copyBtn) copyBtn.disabled = true;
+                }
+            } else {
+                document.body.setAttribute('data-page', '');
+                const nfView = document.getElementById('notfound-view');
+                if (nfView) nfView.style.display = 'block';
+            }
+
+            syncDynamicCopy();
+            window.FSite.onLangChange(() => {
+                syncDynamicCopy();
+                const status = document.getElementById('invite-status');
+                if (status) status.textContent = '';
+            });
+        });
+    </script>
+</body>
+</html>

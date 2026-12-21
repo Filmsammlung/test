@@ -1,0 +1,121 @@
+name: Build & Deploy Web + Scoped PWAs
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Stage static site and PWA folders
+        run: |
+          rm -rf _site
+          mkdir -p _site/portal/assets _site/app
+
+          # Static portal / docs / App Links at root (no root manifest/SW claiming "/")
+          for p in index.html 404.html offline.html .nojekyll .well-known assets invite manual privacy share delete-account; do
+            if [ -e "$p" ]; then
+              cp -r "$p" _site/
+            fi
+          done
+
+          # Portal PWA folder (/portal/)
+          if [ -d "assets/icons" ]; then
+            cp -r assets/icons _site/portal/assets/icons
+          fi
+          if [ -f "sw.js" ]; then
+            cp sw.js _site/portal/sw.js
+          fi
+          cat > _site/portal/manifest.webmanifest <<'EOF'
+          {
+            "id": "/portal/",
+            "name": "Filmsammlung Portal",
+            "short_name": "FS Portal",
+            "description": "Benutzerhandbuch, Gruppen-Einladungen, Cloud-Status und Datenschutz fuer Filmsammlung.",
+            "lang": "de-CH",
+            "start_url": "/portal/",
+            "scope": "/portal/",
+            "display": "standalone",
+            "orientation": "any",
+            "background_color": "#0f172a",
+            "theme_color": "#dc2626",
+            "prefer_related_applications": false,
+            "categories": ["entertainment", "utilities"],
+            "launch_handler": {
+              "client_mode": "auto"
+            },
+            "icons": [
+              { "src": "/portal/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+              { "src": "/portal/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+              { "src": "/portal/assets/icons/icon-192-maskable.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+              { "src": "/portal/assets/icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+            ]
+          }
+          EOF
+
+          # Main app PWA folder (/app/)
+          if [ -d "app" ]; then
+            cp -r app/. _site/app/
+          fi
+          cat > _site/app/manifest.webmanifest <<'EOF'
+          {
+            "id": "/app/",
+            "name": "Filmsammlung",
+            "short_name": "Filmsammlung",
+            "description": "Filme und TV-Serien verwalten, FSK-Freigaben und Triggerwarnungen pruefen, filtern, drucken und lokal sichern.",
+            "lang": "de-CH",
+            "start_url": "/app/",
+            "scope": "/app/",
+            "display": "standalone",
+            "orientation": "any",
+            "background_color": "#0f172a",
+            "theme_color": "#dc2626",
+            "prefer_related_applications": false,
+            "categories": ["entertainment", "utilities"],
+            "launch_handler": {
+              "client_mode": "auto"
+            },
+            "icons": [
+              { "src": "/app/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+              { "src": "/app/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+              { "src": "/app/icons/icon-192-maskable.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+              { "src": "/app/icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+            ]
+          }
+          EOF
+
+          # Basic sanity checks so a missing file fails the build early
+          test -f _site/.nojekyll
+          test -f _site/.well-known/assetlinks.json
+          test -f _site/portal/assets/icons/icon-192.png
+          test -f _site/app/icons/icon-192.png
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
